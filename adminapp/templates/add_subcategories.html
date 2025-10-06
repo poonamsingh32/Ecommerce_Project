@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+	<!-- MAIN -->
+		<div class="main">
+			<!-- MAIN CONTENT -->
+			<div class="main-content">
+				<div class="container-fluid">
+					<h3 class="page-title">SubCategory</h3>
+					<div class="row">
+						<div class="col-md-6">
+
+
+<!-- INPUTS -->
+<div class="panel">
+    <div class="panel-heading">
+		<h3 class="panel-title"></h3>
+	</div>
+
+	<div class="panel-body">
+		<div>
+		<form method="post" action="{% url 'insertsubcategory' %}">
+
+			{% csrf_token %}
+			Category:
+			<select name="category">
+				<option>---Select Category---</option>
+				{% for c in cat %}
+				   <option value="{{c.category_name}}">{{c.category_name}}</option>
+				{% endfor %}
+			</select>
+			<br>
+			<br>
+
+			SubCategory Name:<input type="text"  name="subcategory_name" class="form-control" placeholder=""><br>
+
+			<button type="submit">Submit</button>
+			<button type="reset">Cancel</button>
+
+		</form>
+		</div>
+	</div>
+
+<!-- END INPUTS -->
+	</div>
+</div>
+					  </div>
+					</div>
+				</div>
+			</div>
+{% endblock content %}
+
